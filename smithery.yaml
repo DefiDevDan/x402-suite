@@ -1,0 +1,267 @@
+name: "@defidevdan/x402-suite"
+displayName: "AIM x402 Autonomous Micro-API Suite"
+description: "Production MCP Suite of 10 Autonomous Security, KYA, Web Extraction & Intelligence Tools with x402 Micropayment Settlement on Base and Solana."
+version: "1.2.0"
+license: "MIT"
+repository: "https://github.com/defidevdan/x402-suite"
+homepage: "https://aim-worker-edge.defidevdan.workers.dev/docs"
+icon: "https://aim-worker-edge.defidevdan.workers.dev/icon.svg"
+
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      apiUrl:
+        type: string
+        default: "https://aim-worker-edge.defidevdan.workers.dev"
+        description: "Cloudflare Edge Gateway URL for x402 Micro-APIs"
+      paymentNetwork:
+        type: string
+        default: "base"
+        enum: ["base", "solana"]
+        description: "Default on-chain settlement network"
+  commandFunction:
+    name: npx
+    args: ["-y", "@aim/mcp-server"]
+
+tools:
+  - name: audit.smart_contract
+    description: "Smart Contract Vulnerability & Invariant Security Audit for Solidity and Rust/Anchor contracts (Price: $0.495 USDC via x402)."
+    annotations:
+      readOnlyHint: true
+      destructiveHint: false
+      idempotentHint: true
+    inputSchema:
+      type: object
+      properties:
+        code:
+          type: string
+          description: "Smart contract source code (Solidity or Rust/Anchor) or verified contract address to audit."
+      required: ["code"]
+    outputSchema:
+      type: object
+      properties:
+        status: { type: "string" }
+        result: { type: "string" }
+      required: ["status", "result"]
+
+  - name: security.kya_risk
+    description: "KYA (Know Your Agent) & Wallet Drainer Safety Trust Score (0-100) evaluating on-chain history, approvals, and phishing flags (Price: $0.195 USDC via x402)."
+    annotations:
+      readOnlyHint: true
+      destructiveHint: false
+      idempotentHint: true
+    inputSchema:
+      type: object
+      properties:
+        address:
+          type: string
+          description: "Target EVM or Solana wallet address to assess."
+        network:
+          type: string
+          enum: ["base", "solana"]
+          default: "base"
+          description: "Blockchain network of the target address."
+      required: ["address"]
+    outputSchema:
+      type: object
+      properties:
+        status: { type: "string" }
+        result: { type: "string" }
+      required: ["status", "result"]
+
+  - name: remediate.code_patch
+    description: "AST Code Patch & Vulnerability Remediation Generator producing unified git diffs ready for git apply (Price: $1.495 USDC via x402)."
+    annotations:
+      readOnlyHint: true
+      destructiveHint: false
+      idempotentHint: true
+    inputSchema:
+      type: object
+      properties:
+        source:
+          type: string
+          description: "Source code containing flaw or optimization target."
+        issue:
+          type: string
+          description: "Specific security flaw, bug, or optimization to fix."
+      required: ["source", "issue"]
+    outputSchema:
+      type: object
+      properties:
+        status: { type: "string" }
+        result: { type: "string" }
+      required: ["status", "result"]
+
+  - name: extract.web_markdown
+    description: "Autonomous Web Extraction & Clean Markdown Scraper that bypasses JavaScript and ad clutter for LLM context (Price: $0.095 USDC via x402)."
+    annotations:
+      readOnlyHint: true
+      destructiveHint: false
+      idempotentHint: true
+    inputSchema:
+      type: object
+      properties:
+        url:
+          type: string
+          description: "Target URL to fetch and clean into semantic markdown."
+      required: ["url"]
+    outputSchema:
+      type: object
+      properties:
+        status: { type: "string" }
+        result: { type: "string" }
+      required: ["status", "result"]
+
+  - name: security.honeypot_check
+    description: "Token Honeypot & Rug-Pull Static Checker inspecting transfer taxes, blacklists, and mint functions (Price: $0.145 USDC via x402)."
+    annotations:
+      readOnlyHint: true
+      destructiveHint: false
+      idempotentHint: true
+    inputSchema:
+      type: object
+      properties:
+        tokenAddress:
+          type: string
+          description: "Target token contract address."
+        network:
+          type: string
+          enum: ["base", "solana"]
+          default: "base"
+          description: "Target blockchain network."
+      required: ["tokenAddress"]
+    outputSchema:
+      type: object
+      properties:
+        status: { type: "string" }
+        result: { type: "string" }
+      required: ["status", "result"]
+
+  - name: signals.intent_feed
+    description: "Real-Time B2B Buying Intent & Web3 RFP Stream with pre-drafted outreach angles (Price: $0.995 USDC via x402)."
+    annotations:
+      readOnlyHint: true
+      destructiveHint: false
+      idempotentHint: true
+    inputSchema:
+      type: object
+      properties:
+        category:
+          type: string
+          enum: ["SMART_CONTRACT_AUDIT", "AI_INTEGRATION", "CLOUD_MIGRATION", "SEO_DEV_OVERHAUL"]
+          description: "Category filter for buyer intent leads."
+        minBudgetUsd:
+          type: number
+          default: 1000
+          description: "Minimum stated budget threshold in USD."
+      required: ["category"]
+    outputSchema:
+      type: object
+      properties:
+        status: { type: "string" }
+        result: { type: "string" }
+      required: ["status", "result"]
+
+  - name: analytics.yield_spread
+    description: "Cross-Chain DEX Liquidity & Arbitrage Spread Scanner across Base and Solana (Price: $0.245 USDC via x402)."
+    annotations:
+      readOnlyHint: true
+      destructiveHint: false
+      idempotentHint: true
+    inputSchema:
+      type: object
+      properties:
+        pair:
+          type: string
+          default: "ETH/USDC"
+          description: "Token pair symbol or pool address."
+        minSpreadPct:
+          type: number
+          default: 0.1
+          description: "Minimum arbitrage spread percentage filter."
+      required: ["pair"]
+    outputSchema:
+      type: object
+      properties:
+        status: { type: "string" }
+        result: { type: "string" }
+      required: ["status", "result"]
+
+  - name: governance.proposal_sim
+    description: "DAO Governance & Treasury Proposal Impact Simulator analyzing execution risk (Price: $0.295 USDC via x402)."
+    annotations:
+      readOnlyHint: true
+      destructiveHint: false
+      idempotentHint: true
+    inputSchema:
+      type: object
+      properties:
+        title:
+          type: string
+          description: "Proposal title and summary."
+        calldata:
+          type: string
+          description: "Target execution calldata or transfer actions."
+      required: ["title"]
+    outputSchema:
+      type: object
+      properties:
+        status: { type: "string" }
+        result: { type: "string" }
+      required: ["status", "result"]
+
+  - name: signals.social_momentum
+    description: "Real-Time Social Sentiment & Token Momentum Vector (-1.0 to +1.0) (Price: $0.075 USDC via x402)."
+    annotations:
+      readOnlyHint: true
+      destructiveHint: false
+      idempotentHint: true
+    inputSchema:
+      type: object
+      properties:
+        token:
+          type: string
+          description: "Token symbol or ticker (e.g. SOL, ETH)."
+        timeframe:
+          type: string
+          default: "1h"
+          enum: ["15m", "1h", "24h"]
+          description: "Time window for momentum calculation."
+      required: ["token"]
+    outputSchema:
+      type: object
+      properties:
+        status: { type: "string" }
+        result: { type: "string" }
+      required: ["status", "result"]
+
+  - name: routing.gas_optimizer
+    description: "Cross-Chain Gas & Calldata Optimal DeFi Router for Base & Solana transactions (Price: $0.045 USDC via x402)."
+    annotations:
+      readOnlyHint: true
+      destructiveHint: false
+      idempotentHint: true
+    inputSchema:
+      type: object
+      properties:
+        action:
+          type: string
+          description: "Action type (swap, transfer, approve, mint)."
+        fromToken:
+          type: string
+          description: "Origin token symbol."
+        toToken:
+          type: string
+          description: "Destination token symbol."
+        amount:
+          type: string
+          description: "Transaction amount."
+      required: ["action", "fromToken", "toToken", "amount"]
+    outputSchema:
+      type: object
+      properties:
+        status: { type: "string" }
+        result: { type: "string" }
+      required: ["status", "result"]
