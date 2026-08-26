@@ -1,0 +1,23 @@
+{
+  "name": "@defidevdan/x402-suite",
+  "version": "1.2.0",
+  "description": "Production MCP Suite of Autonomous Web3 Security, KYA, Intelligence Micro-Tools ($0.045-$1.495) with x402 Micropayments on Base and Solana",
+  "main": "index.js",
+  "bin": {
+    "x402-suite": "index.js"
+  },
+  "homepage": "https://aim-worker-edge.defidevdan.workers.dev/docs",
+  "repository": "https://github.com/DefiDevDan/x402-suite",
+  "keywords": [
+    "mcp",
+    "smithery",
+    "ai-agents",
+    "x402",
+    "web3-security",
+    "smart-contract-audit",
+    "base",
+    "solana"
+  ],
+  "author": "DefiDevDan",
+  "license": "MIT"
+}
